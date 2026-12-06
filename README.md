@@ -16,3 +16,5 @@ Polished mobile and desktop UI, more concise labels, same functional modules and
 
 ## V5 — Portal perkhidmatan
 Redesigned landing, admin overview, member home and checkout. Retains previous LocalStorage key and workflows. Payment choices are illustrative; no payment provider is connected. Upload all root files to GitHub Pages; do not upload the enclosing folder. Use fictional information only; portal access is not real authentication.
+
+KariahHub Professional Edition V5
