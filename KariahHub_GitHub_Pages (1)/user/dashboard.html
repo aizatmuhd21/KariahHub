@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Ahli - KariahHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-item {
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .nav-item:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 45px rgba(102, 126, 234, 0.2);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f8faff 0%, #f0f3ff 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .payment-status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border-bottom: 1px solid #eef2f6;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .payment-status:hover {
+            background: linear-gradient(135deg, #f0f4ff 0%, #f5f0ff 100%);
+            padding-left: 1.5rem;
+        }
+
+        .status-badge {
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-lunas {
+            background: linear-gradient(135deg, #a8e6cf 0%, #d4edda 100%);
+            color: #155724;
+        }
+
+        .status-belum {
+            background: linear-gradient(135deg, #ffd3b5 0%, #ffb3b3 100%);
+            color: #721c24;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .emergency-contact {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8faff;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .emergency-contact:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .emergency-contact:hover .contact-label {
+            color: white;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .info-item {
+            padding: 1rem;
+            background: #f8faff;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-bar {
+                flex-direction: column;
+                gap: 1rem;
+                border-radius: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-box {
+                background: white;
+                padding: 15px;
+                margin-bottom: 10px;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+
+            .answer-box {
+                background: white;
+                margin-top: 30px;
+                padding: 20px;
+                border-radius: 8px;
+                display: none;
+            }
+
+            h2 {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" id="top">
+        <!-- Navigation -->
+        <div class="nav-bar">
+            <div class="nav-logo">🕌 KariahHub</div>
+            <div class="nav-menu">
+                <a class="nav-item" href="#top">📊 Dashboard</a>
+                <a class="nav-item" href="#profile">👤 Profil</a>
+                <a class="nav-item" href="#payments">💰 Bayaran</a>
+                <a href="../index.html" class="nav-item">↩️ Pilih Peranan</a>
+            </div>
+        </div>
+
+        <p style="margin:1rem 0;color:#555">MOD PROTOTYPE — Pilih ahli demo. Jangan masukkan data sebenar.</p><div class="card"><label for="demoMember">Ahli demo: </label><select id="demoMember"></select></div><!-- Welcome Card -->
+        <div class="card" style="background: #f8faff; color: black;">
+            <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Selamat Datang, <span id="userName"></span>!</h1>
+            <p>No. Ahli: <span id="userNo"></span> | Ahli sejak <span id="joined"></span></p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div style="color: #6b7280;">Status Keahlian</div>
+                <div class="stat-number"><span id="userStatus"></span></div>
+                <div style="color: #10b981;">Aktif</div>
+            </div>
+
+            <div class="stat-card">
+                <div style="color: #6b7280;">Ahli Keluarga</div>
+                <div class="stat-number"><span id="family"></span></div>
+                <div style="color: #6b7280;">Orang</div>
+            </div>
+
+            <div class="stat-card">
+                <div style="color: #6b7280;">Bayaran Lunas</div>
+                <div class="stat-number"><span id="paidCount"></span></div>
+                <div style="color: #10b981;">Tahun</div>
+            </div>
+
+            <div class="stat-card">
+                <div style="color: #6b7280;">Belum Bayar</div>
+                <div class="stat-number"><span id="notPaidCount"></span></div>
+                <div style="color: #ef4444;">Tahun</div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+            <!-- Left Column - Payments -->
+            <div>
+                <div class="card">
+                    <h2 id="payments" style="margin-bottom: 1.5rem; color: #333;">💰 Status Pembayaran</h2>
+
+                    <div id="paymentHistory"></div>
+
+                    <button class="btn" id="demoPay" style="margin-top:1.5rem;width:100%">💳 Simulasi Bayar Yuran</button>
+                </div>
+            </div>
+
+            <!-- Right Column - Emergency Contacts -->
+            <div>
+                <div class="card">
+                    <h2 style="margin-bottom: 1.5rem; color: #333;">📞 Hubungan Kecemasan</h2>
+
+                    <div class="emergency-contact">
+                        <span style="font-size: 1.5rem;">🏥</span>
+                        <div>
+                            <div class="contact-label" style="font-weight: 500;">Ambulans</div>
+                            <strong>999</strong>
+                        </div>
+                    </div>
+
+                    <div class="emergency-contact">
+                        <span style="font-size: 1.5rem;">🕌</span>
+                        <div>
+                            <div class="contact-label" style="font-weight: 500;">Kariah <span id="kariahName"></span></div>
+                            <strong><span id="contact"></span></strong>
+                        </div>
+                    </div>
+
+                    <div class="emergency-contact">
+                        <span style="font-size: 1.5rem;">📍</span>
+                        <div>
+                            <div class="contact-label" style="font-weight: 500;">Lokasi Kariah</div>
+                            <strong><span id="location"></span></strong>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: #f8faff; border-radius: 10px;">
+                        <h3 id="profile" style="color: #333; margin-bottom: 0.5rem;">📋 Maklumat Peribadi</h3>
+                        <p><strong>No. KP:</strong> <span id="userIC"></span></p>
+                        <p><strong>Email:</strong> <span id="userEmail"></span></p>
+                        <p><strong>Telefon:</strong> <span id="userPhone"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+            <h2 style="margin-bottom: 1.5rem; color: #333;">📋 Ringkasan Keahlian</h2>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <div style="color: #6b7280; font-size: 0.9rem;">Jumlah Bayaran Setakat Ini</div>
+                    <div class="stat-number" style="font-size: 1.5rem;">RM <span id="paidAmount"></span></div>
+                </div>
+
+                <div class="info-item">
+                    <div style="color: #6b7280; font-size: 0.9rem;">Bayaran Terakhir</div>
+                    <div class="stat-number" style="font-size: 1.5rem;">
+                        <span id="lastPaid"></span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div style="color: #6b7280; font-size: 0.9rem;">Status Tahun Semasa</div>
+                    <div class="stat-number" style="font-size: 1.5rem; color: #374151;">
+                        <span id="yearStatus"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <h2>FAQ Seksyen</h2>
+
+            <div class="faq-box" onclick="showAnswer(1)">
+                Apakah itu Khairat Kematian?
+            </div>
+
+            <div class="faq-box" onclick="showAnswer(2)">
+                Bagaimana saya boleh membayar yuran?
+            </div>
+
+            <div class="faq-box" onclick="showAnswer(3)">
+                Boleh saya menambah ahli keluarga?
+            </div>
+
+            <!-- Answer appear at bottom -->
+            <div class="answer-box" id="answerBox">
+                <h3 id="answerTitle"></h3>
+                <p id="answerText"></p>
+            </div>
+
+            <script>
+                function showAnswer(id) {
+
+                    const answerBox = document.getElementById("answerBox");
+                    const title = document.getElementById("answerTitle");
+                    const text = document.getElementById("answerText");
+
+                    answerBox.style.display = "block";
+
+                    if (id == 1) {
+                        title.innerHTML = "Apakah itu Khairat Kematian?";
+                        text.innerHTML = "Khairat Kematian membantu keluarga mengurus perbelanjaan pemakaman.";
+                    }
+
+                    if (id == 2) {
+                        title.innerHTML = "Bagaimana saya boleh membayar yuran?";
+                        text.innerHTML = "Dalam prototype ini, pembayaran hanya disimulasikan.";
+                    }
+
+                    if (id == 3) {
+                        title.innerHTML = "Boleh saya menambah ahli keluarga?";
+                        text.innerHTML = "Bilangan ahli keluarga boleh dikemas kini oleh pentadbir dalam prototype.";
+                    }
+
+                }
+            </script>
+        </div>
+</div><script src="../demo.js"></script><script src="../user.js"></script></body>
+
+</html>
