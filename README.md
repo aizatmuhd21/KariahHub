@@ -1,20 +1,17 @@
-# KariahHub Mobile — Blue & Purple
-A mobile-first, static HTML/CSS/JavaScript prototype with Admin and Member portals. Demo data only; no authentication, backend, database or actual payment. Data is saved in browser LocalStorage, with a new storage key (previous prototype data is not migrated). Never enter real personal data. 
+# KariahHub V6 — Selangor
+Responsive static prototype of a multi-mosque khairat kematian platform. No server, database, real authentication, money transfer or official affiliation. All mosque examples and fee amounts are illustrative. Do not enter real personal information.
 
-## GitHub Pages
-Extract the archive and upload all files to the root of the main branch, preserving the existing `.github/workflows/static.yml` if using the existing GitHub Actions Pages workflow. Remove the previous prototype's unused files and do not publish SQL files or PHP configuration. The repository owner can configure Settings > Pages > GitHub Actions. Alternatively use Deploy from a branch > main > / (root) if the Actions workflow is not used. Open the published URL when deployment succeeds.
+## Demo flows
+- Register a mosque, then Log masuk > Pengurusan platform > approve the application. The approved mosque appears in its district's directory.
+- Register a member under an approved mosque: district and mosque, personal and residential details, dependents and next of kin, review and submit.
+- Log masuk > Pentadbir masjid > select the same mosque > review and approve the membership application. Initial invoice equals registration plus annual fee.
+- Log masuk > Ahli khairat > select the same mosque and member profile > simulate payment; membership becomes active. View receipt and member services.
+- Submit death assistance request, then approve and record disbursement in the same mosque's admin portal. Funds are calculated from simulated records; enough recorded funds must exist.
+- Pentadbir > Kariah > Edit tetapan: set the mosque's registration fee, annual fee, reference benefit and conditions. Existing invoices are not recalculated.
 
-Open index.html for a local preview. For reliable shared browser storage use a local static HTTP server or GitHub Pages. Reset demo data by clearing the `kariahhub-mobile-v2` LocalStorage key. All screens use hash navigation, so no server routing is needed.
+All nine Selangor districts are selectable. Only registered/approved example mosques appear. Separate browser-local data for each mosque is a UI simulation, not secure multi-tenant access control. V6 uses a new LocalStorage key `kariahhub-selangor-v6`; older version records are not migrated. Clearing that key resets sample data. No official mosque directory or identity verification is integrated.
 
-Theme: original blue-purple gradient; mobile layout and demo storage key unchanged.
+## Deploy to GitHub Pages
+Extract and upload the contents (index.html, app.js, style.css, README.md and optional .nojekyll) to the repository root on main. Replace matching files, keep `.github/workflows/static.yml`. The Pages workflow must deploy successfully. Versioned CSS/JS URLs help avoid stale assets. No other files are required.
 
-## V3 demo
-Preserves existing v2 LocalStorage records and adds claims, announcements and named dependants. The RM50 annual fee is a fictional demo amount. Payment methods are simulated (no bank links, real QR, or card details). Claim eligibility and amounts are illustrative; admin enters a demo award and payout is limited to the demo ledger balance. No login or backend; only use fictional personal data. To deploy, upload index.html, app.js, style.css and README.md at the repository root, leaving .github intact.
-
-## V4 — Refined portal
-Polished mobile and desktop UI, more concise labels, same functional modules and local storage key. A compact test-environment disclosure remains visible; checkout requires acknowledgement that no money is charged and receipts are clearly marked simulated. The website is not production-ready: no authentication, real payment processing, secure database, or shared records. Only fictional information is permitted. Replace the existing root files on GitHub, preserving `.github`.
-
-## V5 — Portal perkhidmatan
-Redesigned landing, admin overview, member home and checkout. Retains previous LocalStorage key and workflows. Payment choices are illustrative; no payment provider is connected. Upload all root files to GitHub Pages; do not upload the enclosing folder. Use fictional information only; portal access is not real authentication.
-
-KariahHub Professional Edition V5
+Tested in Chromium with injected HTML/CSS/JS and simulated browser storage: registration, approval, initial payment/receipt, claim approval/disbursement, separation of mosque views, mosque application/approval, fee settings. This is not a production security test or a live deployment test.
