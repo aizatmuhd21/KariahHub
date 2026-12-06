@@ -7,3 +7,6 @@ Extract the archive and upload all files to the root of the main branch, preserv
 Open index.html for a local preview. For reliable shared browser storage use a local static HTTP server or GitHub Pages. Reset demo data by clearing the `kariahhub-mobile-v2` LocalStorage key. All screens use hash navigation, so no server routing is needed.
 
 Theme: original blue-purple gradient; mobile layout and demo storage key unchanged.
+
+## V3 demo
+Preserves existing v2 LocalStorage records and adds claims, announcements and named dependants. The RM50 annual fee is a fictional demo amount. Payment methods are simulated (no bank links, real QR, or card details). Claim eligibility and amounts are illustrative; admin enters a demo award and payout is limited to the demo ledger balance. No login or backend; only use fictional personal data. To deploy, upload index.html, app.js, style.css and README.md at the repository root, leaving .github intact.
